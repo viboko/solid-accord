@@ -1,0 +1,60 @@
+{
+  "name": "@viboko/solid-accord-core",
+  "version": "0.1.0",
+  "description": "The parts of Solid Accord that run outside the browser: an app's Solid-OIDC Client ID Document, and the Vite plugin that serves and builds it",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viboko/solid-accord.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "exports": {
+    "./client-id": {
+      "types": "./dist/client-id.d.ts",
+      "import": "./dist/client-id.js",
+      "require": "./dist/client-id.cjs"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js",
+      "require": "./dist/vite.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "typedocOptions": {
+    "entryPoints": [
+      "src/client-id.ts",
+      "src/vite.ts"
+    ]
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "vite": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.0.5",
+    "jsdom": "^31.0.1",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  }
+}

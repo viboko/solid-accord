@@ -1,0 +1,21 @@
+# markdownlint-cli2's config, for `just lint`. See
+# https://github.com/DavidAnson/markdownlint for what each rule checks.
+
+config:
+  default: true
+  # Prose is wrapped at 120 columns, but tables, links and code can't wrap.
+  MD013:
+    line_length: 120
+    tables: false
+    code_blocks: false
+  # Tables aren't padded to line up, so a table edit isn't a diff of the whole
+  # table.
+  MD060: false
+  # The README opens with the project's icon, above its heading.
+  MD033:
+    allowed_elements: [img, br]
+  MD041: false
+
+globs:
+  - "**/*.md"
+gitignore: true

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Solid Accord",
+  "entryPointStrategy": "packages",
+  "entryPoints": [
+    "../packages/*"
+  ],
+  "packageOptions": {
+    "entryPoints": [
+      "src/index.ts"
+    ],
+    "tsconfig": "tsconfig.build.json",
+    "validation": {
+      "notExported": true,
+      "invalidLink": true,
+      "notDocumented": true
+    },
+    "requiredToBeDocumented": [
+      "Enum",
+      "Variable",
+      "Function",
+      "Class",
+      "Interface",
+      "TypeAlias",
+      "Method",
+      "Accessor"
+    ]
+  },
+  "out": "out/typedoc",
+  "readme": "none",
+  "treatWarningsAsErrors": true,
+  "highlightLanguages": [
+    "bash",
+    "css",
+    "javascript",
+    "json",
+    "shell",
+    "typescript",
+    "ts",
+    "js",
+    "turtle"
+  ]
+}

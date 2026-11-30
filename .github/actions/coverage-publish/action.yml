@@ -1,0 +1,76 @@
+name: Publish coverage
+description: >-
+  Posts the comparison coverage-measure uploaded as a PR comment, updating the
+  one from an earlier run if there is one. For a workflow_run workflow with
+  actions: read, contents: read and pull-requests: write. It treats the artifact
+  as untrusted data, and runs nothing from the PR.
+
+runs:
+  using: composite
+  steps:
+    - name: Download results
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        RUN_ID: ${{ github.event.workflow_run.id }}
+      run: gh run download "$RUN_ID" --repo "$REPO" --name coverage-result --dir "$RUNNER_TEMP/coverage-result"
+
+    # The artifact names its own PR, so check that claim: the PR must exist and
+    # its head must be the commit that was measured. This stops a fork pointing
+    # the comment at someone else's PR, and drops results a newer push has
+    # already superseded.
+    - name: Validate
+      id: pr
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      run: |
+        pr=$(cat "$RUNNER_TEMP/coverage-result/pr-number")
+        if ! [[ "$pr" =~ ^[0-9]+$ ]]; then
+          echo "::error::Artifact has an invalid PR number."
+          exit 1
+        fi
+        if [ "$(gh api "repos/$REPO/pulls/$pr" --jq .head.sha)" != "$HEAD_SHA" ]; then
+          echo "::notice::PR #$pr has moved on since this run, so leaving it to the newer run."
+          exit 0
+        fi
+        echo "number=$pr" >> "$GITHUB_OUTPUT"
+
+    - name: Post or update comment
+      if: steps.pr.outputs.number != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        PR: ${{ steps.pr.outputs.number }}
+        PR_COMMENT: ${{ github.action_path }}/pr-comment.sh
+      run: bash "$PR_COMMENT" "$PR" "$RUNNER_TEMP/coverage-result/comment.md"
+
+    # A workflow_run run doesn't show up in a PR's checks, so without this a
+    # failure above would be invisible from the PR. The PR number comes from the
+    # validated artifact if that far was reached, or else from GitHub's own event
+    # data (which is empty for a fork's PR, leaving only the Actions tab).
+    - name: Report failure on the PR
+      if: failure()
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        PR: ${{ steps.pr.outputs.number || github.event.workflow_run.pull_requests[0].number }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        PR_COMMENT: ${{ github.action_path }}/pr-comment.sh
+      run: |
+        if [ -z "$PR" ]; then
+          echo "::warning::Couldn't tell which PR this run was for, so nothing was posted."
+          exit 0
+        fi
+        {
+          echo "<!-- coverage-report -->"
+          echo "## Test coverage: couldn't publish results"
+          echo
+          echo "Coverage was measured, but posting it failed. See the <a href=\"$RUN_URL\">publish run</a> for what went wrong; the next push to this PR will try again."
+        } > "$RUNNER_TEMP/coverage-failure.md"
+        bash "$PR_COMMENT" "$PR" "$RUNNER_TEMP/coverage-failure.md"

@@ -1,0 +1,45 @@
+name: Coverage
+
+# Measures unit test coverage on the PR and on its base commit, and hands the
+# comparison to coverage-publish.yml, which posts it as a PR comment. For
+# information only: it isn't a required check, and has no thresholds to fail.
+#
+# This half runs the PR's own code, so it gets a read-only token and only ever
+# uploads artifacts. Anything that needs write access is in coverage-publish.yml.
+on:
+  pull_request:
+    paths:
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/coverage.yml"
+      - ".github/actions/coverage-measure/**"
+
+permissions:
+  contents: read
+
+# A new push to the same PR supersedes an in-flight run.
+concurrency:
+  group: coverage-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          cache: npm
+          node-version: 24
+      - uses: ./.github/actions/coverage-measure
+        with:
+          command: |
+            npm ci
+            npm run coverage
+          lcov: packages/*/coverage/lcov.info
+          html: packages/*/coverage
+          title: Unit test coverage

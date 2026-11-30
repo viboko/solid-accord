@@ -1,0 +1,52 @@
+{
+  "name": "@viboko/solid-accord-browser",
+  "version": "0.1.0",
+  "description": "Save a child's work in the browser, and to their own Solid Pod once they connect one: the client a web app uses",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viboko/solid-accord.git",
+    "directory": "packages/browser"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@inrupt/solid-client": "^4.0.0",
+    "@inrupt/solid-client-authn-browser": "^5.0.0",
+    "@viboko/solid-accord-core": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/n3": "^1.26.6",
+    "@viboko/solid-accord-vocabulary": "0.1.0",
+    "@vitest/coverage-v8": "^5.0.5",
+    "fake-indexeddb": "^6.2.8",
+    "jsdom": "^31.0.1",
+    "n3": "^2.13.12",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

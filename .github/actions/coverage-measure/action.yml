@@ -1,0 +1,87 @@
+name: Measure coverage
+description: >-
+  Measures line coverage of a PR and of its base commit, and uploads the
+  comparison as the artifact that coverage-publish posts as a PR comment. For a
+  read-only pull_request workflow. Needs a checkout with fetch-depth 0.
+
+inputs:
+  command:
+    description: >-
+      Installs what's needed and writes lcov, run from the root of each checkout.
+      It may fail on the base commit, for example before the repository measured
+      coverage at all: the comment then shows the PR's coverage on its own.
+    required: true
+  lcov:
+    description: Where the command writes lcov, as a glob relative to the root of the repository.
+    required: true
+  html:
+    description: Where the command writes its HTML report, if it does, uploaded as an artifact.
+    required: false
+    default: ""
+  title:
+    description: The heading of the comment.
+    required: false
+    default: Test coverage
+
+runs:
+  using: composite
+  steps:
+    - name: Coverage of base
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        COMMAND: ${{ inputs.command }}
+        LCOV: ${{ inputs.lcov }}
+        REPORT: ${{ github.action_path }}/coverage-report.py
+      run: |
+        base="$RUNNER_TEMP/coverage-base"
+        git worktree add -q --detach "$base" "$BASE_SHA"
+        cd "$base"
+        # Word splitting is what expands the glob.
+        # shellcheck disable=SC2086
+        if ! { bash -e -c "$COMMAND" && python3 "$REPORT" --summarize $LCOV > "$RUNNER_TEMP/coverage-base.json"; }; then
+          rm -f "$RUNNER_TEMP/coverage-base.json"
+          echo "::notice::Couldn't measure coverage on the base commit, so the comment shows this PR's coverage without a comparison."
+        fi
+
+    - name: Coverage of PR
+      shell: bash
+      env:
+        COMMAND: ${{ inputs.command }}
+        LCOV: ${{ inputs.lcov }}
+        REPORT: ${{ github.action_path }}/coverage-report.py
+      run: |
+        bash -e -c "$COMMAND"
+        # shellcheck disable=SC2086
+        python3 "$REPORT" --summarize $LCOV > "$RUNNER_TEMP/coverage-pr.json"
+
+    - name: Build results
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        BLOB_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.sha }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        TITLE: ${{ inputs.title }}
+        REPORT: ${{ github.action_path }}/coverage-report.py
+      run: |
+        mkdir -p "$RUNNER_TEMP/coverage-result"
+        echo "$PR_NUMBER" > "$RUNNER_TEMP/coverage-result/pr-number"
+        python3 "$REPORT" --compare \
+          --base "$RUNNER_TEMP/coverage-base.json" --pr "$RUNNER_TEMP/coverage-pr.json" \
+          --base-ref "$BASE_SHA" --title "$TITLE" --blob-url "$BLOB_URL" --run-url "$RUN_URL" \
+          > "$RUNNER_TEMP/coverage-result/comment.md"
+        cat "$RUNNER_TEMP/coverage-result/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: coverage-result
+        path: ${{ runner.temp }}/coverage-result
+        retention-days: 14
+
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      if: inputs.html != ''
+      with:
+        name: coverage-html
+        path: ${{ inputs.html }}
+        retention-days: 14

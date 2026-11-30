@@ -1,0 +1,18 @@
+{
+  "name": "solid-accord",
+  "private": true,
+  "description": "Solid Accord: save a child's work to their own Solid Pod, shared only when they and their guardian agree",
+  "license": "MIT",
+  "workspaces": [
+    "packages/vocabulary",
+    "packages/core",
+    "packages/browser",
+    "packages/save-button"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "coverage": "npm run build --workspace=packages/vocabulary --workspace=packages/core && npm run coverage --workspaces --if-present",
+    "test": "npm run build --workspace=packages/vocabulary --workspace=packages/core && npm test --workspaces --if-present",
+    "typecheck": "npm run build --workspace=packages/vocabulary --workspace=packages/core && npm run typecheck --workspaces --if-present"
+  }
+}

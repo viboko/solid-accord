@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>solid-save-button playground · Solid Accord</title>
+  <meta name="description" content="Try @viboko/solid-save-button in each of its states, with its themes, custom properties and words.">
+  <link rel="icon" href="../solid-accord-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Solid Accord">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="preview.css">
+  <script type="module" src="preview.js"></script>
+</head>
+<body class="playground">
+  <header class="topbar">
+    <a class="brand" href="../">
+      <img src="../solid-accord-icon.svg" alt="" width="28" height="28">
+      <span><strong>solid-save-button</strong> playground</span>
+    </a>
+    <p class="tagline">
+      Try <code>@viboko/solid-save-button</code> in each of its states, themes and words. Nothing connects to a real
+      Pod: the button is told what to show, as an app would tell it, and its handlers pretend to save and connect.
+    </p>
+    <nav class="topbar-actions">
+      <a class="button" href="../typedoc/modules/_viboko_solid-save-button.html" target="_blank" rel="noopener">
+        <svg class="button__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>
+        </svg>
+        API reference
+      </a>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <div class="workspace__main">
+      <section class="panel stage-panel" aria-labelledby="preview-heading">
+        <div class="panel-head">
+          <h2 id="preview-heading">Preview</h2>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage__bar">
+            <span class="stage__title">My work</span>
+            <div id="save-button"></div>
+          </div>
+          <div class="stage__work">
+            <label for="work">The work</label>
+            <textarea id="work" rows="3" placeholder="Type here to change the work.">An example work</textarea>
+            <p class="stage__hint">Changing it calls <code>showUnsaved()</code>, as an app does when its work changes.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="splitter splitter--rows" aria-orientation="horizontal" tabindex="0"
+        aria-label="Resize the preview and the code boxes" data-split="preview">
+
+      <section class="panel webid-panel" aria-labelledby="webid-heading">
+        <div class="panel-head">
+          <h2 id="webid-heading">A WebID to try</h2>
+          <p class="hint">
+            Open the panel on the right of the button, choose Connect my Pod, and paste it. Any web address works,
+            since nothing is really connected.
+          </p>
+        </div>
+        <div class="copyable">
+          <pre><code id="example-web-id">https://alice.example/profile/card#me</code></pre>
+        </div>
+      </section>
+
+      <hr class="splitter splitter--rows" aria-orientation="horizontal" tabindex="0"
+        aria-label="Resize the code boxes" data-split="snippets">
+
+      <div class="snippets">
+        <section class="panel snippet" aria-labelledby="css-heading">
+          <div class="panel-head">
+            <h2 id="css-heading">CSS for this styling</h2>
+          </div>
+          <div class="copyable">
+            <pre><code id="css"></code></pre>
+          </div>
+        </section>
+        <hr class="splitter splitter--columns" aria-orientation="vertical" tabindex="0"
+          aria-label="Resize the CSS and the TypeScript" data-split="code">
+        <section class="panel snippet" aria-labelledby="typescript-heading">
+          <div class="panel-head">
+            <h2 id="typescript-heading">TypeScript for these strings</h2>
+          </div>
+          <div class="copyable">
+            <pre><code id="typescript"></code></pre>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <hr class="splitter splitter--columns" aria-orientation="vertical" tabindex="0"
+      aria-label="Resize the controls" data-split="controls">
+
+    <aside class="controls" aria-label="Controls">
+      <section class="panel" aria-labelledby="state-heading">
+        <div class="panel-head">
+          <h2 id="state-heading">State</h2>
+        </div>
+        <label>Pod
+          <select id="pod-status">
+            <option value="not-connected">Not connected</option>
+            <option value="connecting">Connecting</option>
+            <option value="connected">Connected</option>
+            <option value="failed">Failed to connect</option>
+          </select>
+        </label>
+        <label>Why connecting failed
+          <select id="pod-failure"></select>
+        </label>
+        <label>Work
+          <select id="work-status">
+            <option value="none">Nothing saved</option>
+            <option value="saving-locally">Saving in this browser</option>
+            <option value="saved-locally">Saved in this browser</option>
+            <option value="saving-to-pod">Saving to the Pod</option>
+            <option value="saved-to-pod">Saved to the Pod</option>
+            <option value="logging-in">Leaving to log in again</option>
+            <option value="failed">Failed to save</option>
+          </select>
+        </label>
+        <label>Why saving failed
+          <select id="work-failure"></select>
+        </label>
+      </section>
+
+      <section class="panel" aria-labelledby="stub-heading">
+        <div class="panel-head">
+          <h2 id="stub-heading">Stub behaviour</h2>
+        </div>
+        <label>Saving locally
+          <select id="local-outcome"></select>
+        </label>
+        <label>Saving to the Pod
+          <select id="pod-outcome"></select>
+        </label>
+        <label>Connecting a Pod
+          <select id="connect-outcome"></select>
+        </label>
+        <label>Pause, in seconds
+          <input type="number" id="delay" min="0" max="10" step="0.5" value="1">
+        </label>
+      </section>
+
+      <section class="panel" aria-labelledby="theme-heading">
+        <div class="panel-head">
+          <h2 id="theme-heading">Theme</h2>
+        </div>
+        <select id="theme" aria-labelledby="theme-heading"></select>
+      </section>
+    </aside>
+
+    <hr class="splitter splitter--columns" aria-orientation="vertical" tabindex="0"
+      aria-label="Resize the controls and styling" data-split="tuning">
+
+    <div class="tuning">
+      <section class="panel tune-panel" aria-labelledby="styling-heading">
+        <div class="panel-head">
+          <h2 id="styling-heading">Styling</h2>
+        </div>
+        <div class="tune-panel__body">
+          <table class="properties">
+            <thead><tr><th>Property</th><th>Value</th><th></th></tr></thead>
+            <tbody id="properties"></tbody>
+          </table>
+        </div>
+      </section>
+      <hr class="splitter splitter--rows" aria-orientation="horizontal" tabindex="0"
+        aria-label="Resize styling and strings" data-split="styling">
+      <section class="panel tune-panel" aria-labelledby="strings-heading">
+        <div class="panel-head">
+          <h2 id="strings-heading">Strings</h2>
+          <p class="hint">
+            Leave a box empty to keep the English, shown greyed. A failure's can include <code>{url}</code>,
+            <code>{webId}</code> or <code>{status}</code>, from its details.
+          </p>
+        </div>
+        <div class="tune-panel__body">
+          <table class="words">
+            <thead><tr><th>Key</th><th>Words</th></tr></thead>
+            <tbody id="words"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

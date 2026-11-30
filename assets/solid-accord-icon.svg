@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-102.35 -167.1 334.2 334.2" width="256" height="256">
+  <title>Solid Accord</title>
+  <desc>
+    Linked cells: two hexagon rings, linked so that each passes over the other once, on a
+    transparent background, fitted to the rings with no margin. Line width 31.5, crossover gap 8,
+    corner radius 4 and right ring offset 129.5, all in percent of a ring's radius. The gaps at the
+    crossovers are transparent cuts, so the icon works on any background.
+
+    Each colour can be set from CSS when the SVG is inline in a page, and falls back to these defaults
+    when it isn't (an img element, a favicon, a file preview):
+      --accord-left   the left ring   (default #4a25c9)
+      --accord-right  the right ring  (default #7c4dff)
+  </desc>
+  <style>
+    .left { stroke: var(--accord-left, #4a25c9); }
+    .right { stroke: var(--accord-right, #7c4dff); }
+  </style>
+  <defs>
+    <!-- Each crossover's cut applies only to the stretch of the lower ring that passes under it. -->
+    <mask id="accord-under-top" maskUnits="userSpaceOnUse" x="-102.35" y="-167.1" width="334.2" height="334.2">
+      <rect x="-102.35" y="-167.1" width="334.2" height="334.2" fill="#000"/>
+      <polyline points="42.9 -3.71 42.9 -47.69 42.98 -48.51 43.24 -49.3 43.65 -50.02 44.2 -50.64 44.86 -51.13 126.78 -98.43" fill="none" stroke="#fff" stroke-width="35.5" stroke-linejoin="round"/>
+    </mask>
+    <mask id="accord-under-bottom" maskUnits="userSpaceOnUse" x="-102.35" y="-167.1" width="334.2" height="334.2">
+      <rect x="-102.35" y="-167.1" width="334.2" height="334.2" fill="#000"/>
+      <polyline points="86.6 3.71 86.6 47.69 86.52 48.51 86.26 49.3 85.85 50.02 85.3 50.64 84.64 51.13 2.72 98.43" fill="none" stroke="#fff" stroke-width="35.5" stroke-linejoin="round"/>
+    </mask>
+    <!-- The left ring, with a gap where the right ring passes over it at the bottom. -->
+    <mask id="accord-cut-left" maskUnits="userSpaceOnUse" x="-102.35" y="-167.1" width="334.2" height="334.2">
+      <rect x="-102.35" y="-167.1" width="334.2" height="334.2" fill="#fff"/>
+      <g mask="url(#accord-under-bottom)">
+        <path d="M127.5 -98.85A4 4 0 0 1 131.5 -98.85L214.1 -51.15A4 4 0 0 1 216.1 -47.69L216.1 47.69A4 4 0 0 1 214.1 51.15L131.5 98.85A4 4 0 0 1 127.5 98.85L44.9 51.15A4 4 0 0 1 42.9 47.69L42.9 -47.69A4 4 0 0 1 44.9 -51.15Z" fill="none" stroke="#000" stroke-width="47.5" stroke-linejoin="round"/>
+      </g>
+    </mask>
+    <!-- The right ring, with a gap where the left ring passes over it at the top. -->
+    <mask id="accord-cut-right" maskUnits="userSpaceOnUse" x="-102.35" y="-167.1" width="334.2" height="334.2">
+      <rect x="-102.35" y="-167.1" width="334.2" height="334.2" fill="#fff"/>
+      <g mask="url(#accord-under-top)">
+        <path d="M-2 -98.85A4 4 0 0 1 2 -98.85L84.6 -51.15A4 4 0 0 1 86.6 -47.69L86.6 47.69A4 4 0 0 1 84.6 51.15L2 98.85A4 4 0 0 1 -2 98.85L-84.6 51.15A4 4 0 0 1 -86.6 47.69L-86.6 -47.69A4 4 0 0 1 -84.6 -51.15Z" fill="none" stroke="#000" stroke-width="47.5" stroke-linejoin="round"/>
+      </g>
+    </mask>
+  </defs>
+  <path class="left" d="M-2 -98.85A4 4 0 0 1 2 -98.85L84.6 -51.15A4 4 0 0 1 86.6 -47.69L86.6 47.69A4 4 0 0 1 84.6 51.15L2 98.85A4 4 0 0 1 -2 98.85L-84.6 51.15A4 4 0 0 1 -86.6 47.69L-86.6 -47.69A4 4 0 0 1 -84.6 -51.15Z" fill="none" stroke-width="31.5" stroke-linejoin="round" mask="url(#accord-cut-left)"/>
+  <path class="right" d="M127.5 -98.85A4 4 0 0 1 131.5 -98.85L214.1 -51.15A4 4 0 0 1 216.1 -47.69L216.1 47.69A4 4 0 0 1 214.1 51.15L131.5 98.85A4 4 0 0 1 127.5 98.85L44.9 51.15A4 4 0 0 1 42.9 47.69L42.9 -47.69A4 4 0 0 1 44.9 -51.15Z" fill="none" stroke-width="31.5" stroke-linejoin="round" mask="url(#accord-cut-right)"/>
+</svg>

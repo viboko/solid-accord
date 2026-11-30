@@ -1,0 +1,9 @@
+# zizmor's config, for `just lint`.
+rules:
+  # Wants `uses: $/.github/actions/...` rather than `./.github/...` for the
+  # repo's own actions. Every job here uses them straight after its checkout,
+  # before anything else lands in the workspace, so `./` loads the same action.
+  # actionlint doesn't understand `$/` yet
+  # (https://github.com/rhysd/actionlint/issues/711).
+  self-repository:
+    disable: true

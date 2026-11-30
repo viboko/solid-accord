@@ -1,0 +1,60 @@
+{
+  "name": "@viboko/solid-accord-vocabulary",
+  "version": "0.1.0",
+  "description": "The shapes a work's description in a Solid Pod meets, for Solid Accord, with a check against them",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/viboko/solid-accord.git",
+    "directory": "packages/vocabulary"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./check": {
+      "types": "./dist/check.d.ts",
+      "import": "./dist/check.js",
+      "require": "./dist/check.cjs"
+    },
+    "./work-shapes.ttl": "./dist/work-shapes.ttl"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "typedocOptions": {
+    "entryPoints": [
+      "src/index.ts",
+      "src/check.ts"
+    ]
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && cp src/*.ttl dist/",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "n3": "^2.13.12",
+    "rdf-validate-shacl": "^0.7.0"
+  },
+  "devDependencies": {
+    "@types/n3": "^1.26.1",
+    "@types/node": "^26.6.6",
+    "@vitest/coverage-v8": "^5.0.5",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

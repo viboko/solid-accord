@@ -1,0 +1,42 @@
+# Dependabot's config: a weekly PR for each dependency with a newer version.
+# Security updates for known vulnerabilities come as well, whenever they're
+# needed, once they're turned on in the repository's settings.
+#
+# A new version waits a week before Dependabot proposes it, so that a
+# compromised release has time to be noticed and pulled first.
+#
+# Dependabot doesn't read mise.toml, so the lint tools pinned there are bumped
+# by hand (then `mise lock`).
+
+version: 2
+updates:
+  # The workspace and its packages.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  # The docs tools, which have a lockfile of their own. TypeDoc and
+  # typescript-eslint each support a range of TypeScript versions, so a new
+  # major version of TypeScript waits until they support it, and is bumped by
+  # hand then.
+  - package-ecosystem: npm
+    directory: /docs
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+
+  # The workflows, and the repository's own composite actions, which pin their
+  # actions in the same way.
+  - package-ecosystem: github-actions
+    directories: [/, /.github/actions/*]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

@@ -1,0 +1,16 @@
+{
+  "name": "Solid Accord",
+  "short_name": "Solid Accord",
+  "description": "Save a child's work to their own Solid Pod, shared only when the child and their guardian agree.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "minimal-ui",
+  "background_color": "#fbfaf7",
+  "theme_color": "#fbfaf7",
+  "icons": [
+    {"src": "solid-accord-icon.svg", "type": "image/svg+xml", "sizes": "any"},
+    {"src": "icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "icon-512.png", "type": "image/png", "sizes": "512x512"},
+    {"src": "icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable"}
+  ]
+}

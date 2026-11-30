@@ -1,0 +1,30 @@
+name: Coverage (publish)
+
+# The write-access half of coverage.yml. This trigger always runs this file as
+# it is on main, never a PR's version of it, so a PR can't change what runs here
+# with a write token. It only runs once it's on main, so the PR that adds or
+# changes it can't test it. That's also why zizmor's warning about the trigger
+# doesn't apply.
+on: # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows: [Coverage]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  publish:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # download the artifact from coverage.yml's run
+      contents: read # check out main, for the action
+      pull-requests: write # post or update the comment
+    steps:
+      # main, not the PR: this is the default for a workflow_run.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/coverage-publish

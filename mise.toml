@@ -1,0 +1,31 @@
+# The exact version of every tool `just lint` runs. CI installs these same
+# versions from this file, so `just lint` locally runs exactly what the Lint job
+# does. `mise install` installs them all.
+#
+# mise.lock records each download's URL and checksum, and mise refuses anything
+# that doesn't match it. After changing a version here, run `mise lock` and
+# commit both files.
+
+[tools]
+just = "1.58.0"
+
+# Files and folders, against the .flint files
+"github:viboko/flint" = "0.2.0"
+
+# GitHub Actions workflows, and the shell inside them
+actionlint = "1.7.12"
+zizmor = "1.30.1"
+shellcheck = "0.11.0"
+
+# The coverage action's Python script
+ruff = "0.16.10"
+
+# Node, for the npm tools: the packages' own, and the lint tools in docs/,
+# such as markdownlint-cli2, which docs/package-lock.json pins.
+node = "24.22.0"
+
+# TypeScript and CSS
+biome = "2.5.14"
+
+[settings]
+lockfile = true

@@ -1,0 +1,12 @@
+# ruff's config, for `just lint`. The coverage script runs on the system python3
+# of GitHub's Ubuntu runners, which is at least this.
+target-version = "py311"
+line-length = 100
+# Inside node_modules/, which is already gitignored, rather than a .ruff_cache/
+# at the root.
+cache-dir = "node_modules/.cache/ruff"
+
+[lint]
+# ruff's defaults, plus pycodestyle warnings (W), import sorting (I), likely
+# bugs (B) and outdated idioms (UP).
+extend-select = ["W", "I", "B", "UP"]

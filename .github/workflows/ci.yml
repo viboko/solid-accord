@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Every tool mise.toml pins, at that version, each download checked
+      # against mise.lock, which `just install` then finds already there.
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        with:
+          version: 2026.9.7
+      - run: just install
+      - run: just typecheck
+      - run: just test
+      # Builds every package, then the docs site: the API reference without
+      # warnings, with every export documented and every link resolving, and
+      # the vocabulary viewer from every Turtle file.
+      - run: just docs
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Every tool mise.toml pins, at that version, each download checked
+      # against mise.lock.
+      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        with:
+          version: 2026.9.7
+      # Only the npm lint tools in docs/, ESLint and markdownlint. The other
+      # linters only read the files.
+      - run: npm ci
+        working-directory: docs
+      - run: just lint

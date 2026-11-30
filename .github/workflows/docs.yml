@@ -1,0 +1,92 @@
+name: Docs
+
+# Builds the docs site and deploys it to GitHub Pages, at solid-accord.viboko.dev.
+# It runs by hand after a release, with a ref for each part, so that each part
+# matches a released version of its own package: the API reference from a
+# core-v* tag, and so on. Until there are tags, each defaults to main. The home
+# page, the viewer's layout and the preview page come from the ref the workflow
+# runs on.
+
+on:
+  workflow_dispatch:
+    inputs:
+      core-ref:
+        description: "The ref to build the API reference from, such as a core-v* tag"
+        default: main
+      vocabulary-ref:
+        description: "The ref to take the vocabularies and shapes from, such as a vocabulary-v* tag"
+        default: main
+      save-button-ref:
+        description: "The ref to build the save button for its preview from, such as a save-button-v* tag"
+        default: main
+
+permissions:
+  contents: read
+
+# One deployment at a time, and one that's started finishes.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.core-ref }}
+          path: core
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.vocabulary-ref }}
+          path: vocabulary
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.save-button-ref }}
+          path: save-button
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      # The site's own build script, and n3 for the vocabulary viewer.
+      - run: npm ci --prefix docs
+        working-directory: site
+      # TypeDoc reads the packages' types, so every package is built first.
+      - name: Build the packages for the API reference
+        run: |
+          npm ci
+          npm run build
+          npm ci --prefix docs
+        working-directory: core
+      - name: Build the save button
+        run: |
+          npm ci
+          npm run build --workspace=packages/save-button
+        working-directory: save-button
+      - run: >-
+          node site/docs/build-site.js --out _site
+          --core core --vocabulary vocabulary --save-button save-button
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,20 @@
+{
+  "name": "solid-accord-docs",
+  "private": true,
+  "description": "The docs site's build, and the npm tools that lint the repo: TypeDoc, which builds the API reference from the packages' doc comments, ESLint, which checks their syntax and that each has a blank line before it, and markdownlint, which checks the Markdown",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@fontsource/bubblegum-sans": "^5.3.0",
+    "@fontsource/fredoka": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@typescript-eslint/parser": "^8.73.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-tsdoc": "^0.5.4",
+    "markdownlint-cli2": "^0.24.2",
+    "n3": "^2.13.12",
+    "typedoc": "^0.28.20",
+    "typescript": "~6.0.3"
+  }
+}

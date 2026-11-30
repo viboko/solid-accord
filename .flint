@@ -1,0 +1,89 @@
+# The files and folders allowed in this repo, checked by flint
+# (https://github.com/viboko/flint) as part of `just lint`. A new kind of file
+# goes in here in the same PR that adds it.
+
+# Packages, each one in packages/ with the same layout
+!packages/
+    {{ package|kebab }}/
+        !package.json
+        !README.md
+        !LICENSE                # npm only packs a licence from the package's own folder
+        !tsconfig.json
+        tsconfig.build.json
+        tsup.config.ts
+        vitest.config.ts
+        !src/
+            {{ file|kebab }}.ts
+            {{ file|kebab }}.css
+            {{ file|kebab }}.ttl        # a vocabulary or its shapes, in Turtle
+        test/
+            {{ file|kebab }}.test.ts
+        dist/**                 # build output; gitignored
+        coverage/**             # `just coverage`'s report; gitignored
+        node_modules/**         # npm's links between packages; gitignored
+
+# npm workspace
+!package.json
+!package-lock.json
+node_modules/**                 # gitignored
+
+# The docs site, and the tools that read the packages' doc comments: TypeDoc,
+# for the API reference, and ESLint's TSDoc rule. Both need TypeScript 6's
+# compiler API, so they have their own package and lockfile, apart from the
+# workspace.
+docs/
+    !package.json
+    !package-lock.json
+    !typedoc.json
+    !eslint.config.js
+    !build-site.js              # builds the docs site into out/
+    !site/                      # the site's own pages, copied as they are
+        !index.html
+        !site.css
+        !site.webmanifest           # for phones' home screens; the PNG icons are drawn each build
+        solid-save-button/
+            !index.html
+            {{ file|kebab }}.css
+            {{ file|kebab }}.js
+    out/**                      # `just docs`'s output; gitignored
+    node_modules/**             # gitignored
+
+# Docs and project metadata
+!README.md
+!LICENSE
+!CONTRIBUTING.md
+!SECURITY.md
+assets/
+    {{ name|kebab }}.svg
+
+# Tooling and CI
+!justfile
+!mise.toml                      # pinned lint tools
+!mise.lock
+!biome.jsonc
+!.markdownlint-cli2.yaml
+!ruff.toml
+.gitignore
+.github/
+    zizmor.yml
+    dependabot.yml
+    actions/
+        {{ action|kebab }}/
+            !action.yml
+            {{ file|kebab }}.sh
+            {{ file|kebab }}.py
+    workflows/
+        {{ name|kebab }}.yml
+
+# macOS's folder settings, in any folder; gitignored
+**/.DS_Store
+
+# Agent config
+CLAUDE.md
+.claude/
+    settings.json
+    settings.local.json         # personal; gitignored
+    launch.json                 # personal; gitignored
+
+# Version control
+.git/**
