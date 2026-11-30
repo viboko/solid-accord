@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       # Every tool mise.toml pins, at that version, each download checked
       # against mise.lock, which `just install` then finds already there.
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           version: 2026.9.7
       - run: just install
@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
       # Every tool mise.toml pins, at that version, each download checked
       # against mise.lock.
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           version: 2026.9.7
       # Only the npm lint tools in docs/, ESLint and markdownlint. The other
