@@ -41,7 +41,7 @@
   "devDependencies": {
     "@types/n3": "^1.26.6",
     "@viboko/solid-accord-vocabulary": "0.1.0",
-    "@vitest/coverage-v8": "^5.0.5",
+    "@vitest/coverage-v8": "^5.1.2",
     "fake-indexeddb": "^6.2.8",
     "jsdom": "^31.0.1",
     "n3": "^2.13.12",
