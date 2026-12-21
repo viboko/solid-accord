@@ -43,7 +43,7 @@
     "@viboko/solid-accord-vocabulary": "0.1.0",
     "@vitest/coverage-v8": "^5.1.2",
     "fake-indexeddb": "^6.2.9",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "n3": "^2.13.12",
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
