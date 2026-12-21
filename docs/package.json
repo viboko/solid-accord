@@ -9,7 +9,7 @@
     "@fontsource/fredoka": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@stylistic/eslint-plugin": "^6.1.0",
-    "@typescript-eslint/parser": "^8.74.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^10.17.0",
     "eslint-plugin-tsdoc": "^0.5.4",
     "markdownlint-cli2": "^0.24.2",
