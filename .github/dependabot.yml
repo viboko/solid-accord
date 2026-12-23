@@ -1,12 +1,14 @@
-# Dependabot's config: a weekly PR for each dependency with a newer version.
-# Security updates for known vulnerabilities come as well, whenever they're
-# needed, once they're turned on in the repository's settings.
+# This file is generated, so that Dependabot works the same way across viboko's repos: a change made
+# only here is overwritten.
 #
-# A new version waits a week before Dependabot proposes it, so that a
-# compromised release has time to be noticed and pulled first.
+# Dependabot proposes a newer version of a dependency once a week. Patch and minor updates come
+# together in one pull request for each block below, and each major update in a pull request of its
+# own. A new version waits 7 days before it's proposed, so that a compromised release has time to be
+# noticed and pulled first. Security updates come whenever they're needed, without the wait, once
+# they're turned on in the repo's settings.
 #
-# Dependabot doesn't read mise.toml, so the lint tools pinned there are bumped
-# by hand (then `mise lock`).
+# Dependabot doesn't read mise.toml, so the tools pinned there are bumped by hand (then `mise
+# lock`).
 
 version: 2
 updates:
@@ -15,28 +17,51 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: Europe/London
     cooldown:
       default-days: 7
+    groups:
+      # Patch and minor updates, in one pull request.
+      patch-and-minor:
+        patterns: ["*"]
+        update-types: [patch, minor]
 
-  # The docs tools, which have a lockfile of their own. TypeDoc and
-  # typescript-eslint each support a range of TypeScript versions, so a new
-  # major version of TypeScript waits until they support it, and is bumped by
-  # hand then.
+  # The docs tools, which have a lockfile of their own. TypeDoc and typescript-eslint each support a
+  # range of TypeScript versions, so a new major version of TypeScript waits until they support it.
   - package-ecosystem: npm
     directory: /docs
     schedule:
       interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: Europe/London
     cooldown:
       default-days: 7
     ignore:
+      # typescript-eslint supports a range of TypeScript versions, so a new major version of
+      # TypeScript waits until it supports it, and is bumped by hand then.
       - dependency-name: typescript
-        update-types: [version-update:semver-major]
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Patch and minor updates, in one pull request.
+      patch-and-minor:
+        patterns: ["*"]
+        update-types: [patch, minor]
 
-  # The workflows, and the repository's own composite actions, which pin their
-  # actions in the same way.
+  # The workflows, and the repo's own composite actions, which pin their actions the same way.
   - package-ecosystem: github-actions
-    directories: [/, /.github/actions/*]
+    directories: [/, "/.github/actions/*"]
     schedule:
       interval: weekly
+      day: monday
+      time: "02:00"
+      timezone: Europe/London
     cooldown:
       default-days: 7
+    groups:
+      # Patch and minor updates, in one pull request.
+      patch-and-minor:
+        patterns: ["*"]
+        update-types: [patch, minor]
